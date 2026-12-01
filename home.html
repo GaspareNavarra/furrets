@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:">
+<title>Furetti</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="home.css">
+</head>
+<body>
+<div id="app">
+  <div id="scene">
+    <!-- La stanza: parete, finestra al tramonto, amaca, pavimento -->
+    <svg id="room" viewBox="0 0 880 620" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#FF9EBB"/><stop offset=".65" stop-color="#FFC78E"/><stop offset="1" stop-color="#FFE3A3"/>
+        </linearGradient>
+        <linearGradient id="floorG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#7A64AE"/><stop offset="1" stop-color="#5B4890"/>
+        </linearGradient>
+        <linearGradient id="beam" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#FFE3A3" stop-opacity=".35"/><stop offset="1" stop-color="#FFE3A3" stop-opacity="0"/>
+        </linearGradient>
+        <pattern id="paper" width="28" height="28" patternUnits="userSpaceOnUse">
+          <rect width="28" height="28" fill="#D9CCF2"/>
+          <circle cx="14" cy="14" r="2.2" fill="#CDBDEB"/>
+          <circle cx="0" cy="0" r="2.2" fill="#CDBDEB"/><circle cx="28" cy="0" r="2.2" fill="#CDBDEB"/>
+          <circle cx="0" cy="28" r="2.2" fill="#CDBDEB"/><circle cx="28" cy="28" r="2.2" fill="#CDBDEB"/>
+        </pattern>
+      </defs>
+      <rect width="880" height="440" fill="url(#paper)"/>
+      <!-- finestra -->
+      <g transform="translate(70 92)">
+        <rect x="-10" y="-10" width="240" height="228" rx="22" fill="#FFF9F2"/>
+        <rect width="220" height="208" rx="14" fill="url(#sky)"/>
+        <circle cx="150" cy="128" r="34" fill="#FFF1C9"/>
+        <g class="cloud" fill="#FFF6F0" opacity=".9">
+          <ellipse cx="62" cy="62" rx="34" ry="13"/><ellipse cx="80" cy="52" rx="20" ry="14"/>
+        </g>
+        <path d="M0 170 Q55 140 110 162 T220 150 V208 H0Z" fill="#B58BC9" opacity=".55"/>
+        <rect x="106" width="8" height="208" fill="#FFF9F2"/>
+        <rect y="100" width="220" height="8" fill="#FFF9F2"/>
+        <rect x="-18" y="214" width="256" height="14" rx="7" fill="#EFE4FB"/>
+      </g>
+      <!-- luce dalla finestra -->
+      <path d="M90 440 L300 440 L420 620 L150 620Z" fill="url(#beam)"/>
+      <!-- amaca -->
+      <g id="hammock">
+        <circle cx="612" cy="226" r="6" fill="#8E77C9"/><circle cx="808" cy="226" r="6" fill="#8E77C9"/>
+        <path d="M612 226 L642 300 M612 226 L656 316 M808 226 L778 300 M808 226 L764 316" stroke="#8E77C9" stroke-width="2.5" fill="none"/>
+        <path d="M636 296 Q710 356 784 296 L790 304 Q710 372 630 304Z" fill="#7DDBB9"/>
+        <path d="M642 302 Q710 352 778 302" stroke="#5FC4A1" stroke-width="5" fill="none" stroke-dasharray="10 9"/>
+      </g>
+      <!-- battiscopa e pavimento -->
+      <rect y="428" width="880" height="16" fill="#B9A6E0"/>
+      <rect y="444" width="880" height="176" fill="url(#floorG)"/>
+      <g stroke="#6A56A0" stroke-width="2" opacity=".7">
+        <path d="M0 492 H880 M0 548 H880 M0 604 H880"/>
+        <path d="M180 444 V492 M520 444 V492 M760 444 V492 M80 492 V548 M380 492 V548 M690 492 V548 M240 548 V604 M600 548 V604"/>
+      </g>
+      <!-- tappeto -->
+      <ellipse cx="440" cy="486" rx="230" ry="30" fill="#8C74C4"/>
+      <ellipse cx="440" cy="486" rx="206" ry="23" fill="none" stroke="#A48DDB" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
+    </svg>
+
+    <!-- ciotola -->
+    <div id="bowl" class="prop" title="Ciotola">
+      <svg viewBox="0 0 90 44">
+        <g id="kibble">
+          <circle cx="30" cy="16" r="6" fill="#C98A4B"/><circle cx="44" cy="12" r="6.5" fill="#B57638"/>
+          <circle cx="58" cy="16" r="6" fill="#D49A5C"/><circle cx="37" cy="20" r="5" fill="#B57638"/><circle cx="51" cy="20" r="5" fill="#C98A4B"/>
+        </g>
+        <path d="M6 18 H84 Q80 42 45 42 Q10 42 6 18Z" fill="#FF8FB1"/>
+        <rect x="2" y="14" width="86" height="8" rx="4" fill="#FFADC6"/>
+        <path d="M30 31 Q45 37 60 31" stroke="#FFD0DE" stroke-width="3" fill="none" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <!-- cesta del bottino -->
+    <div id="stash" class="prop">
+      <svg viewBox="0 0 110 84" aria-hidden="true">
+        <g id="loot">
+          <path d="M30 10 L30 40 L38 33 L44 46 L49 44 L43 31 L54 31Z" fill="#fff" stroke="#2B2140" stroke-width="2.5" stroke-linejoin="round" transform="rotate(-18 40 30)"/>
+          <path d="M62 6 L62 36 L70 29 L76 42 L81 40 L75 27 L86 27Z" fill="#fff" stroke="#2B2140" stroke-width="2.5" stroke-linejoin="round" transform="rotate(14 72 26)"/>
+        </g>
+        <path d="M8 34 H102 L94 80 H16Z" fill="#C99A63"/>
+        <path d="M8 34 H102" stroke="#A87A45" stroke-width="7" stroke-linecap="round"/>
+        <path d="M22 46 H90 M24 58 H88 M26 70 H86" stroke="#B4854F" stroke-width="3"/>
+      </svg>
+      <span id="lootCount" class="tag">0</span>
+    </div>
+
+    <canvas id="cv"></canvas>
+    <div id="lights"></div>
+  </div>
+
+  <header id="bar">
+    <div class="plate">
+      <span class="swatch" id="selSwatch" aria-hidden="true"></span>
+      <div class="who">
+        <input id="name" maxlength="16" spellcheck="false" aria-label="Nome del furetto" value="Brigante">
+        <span id="mood">Sta benissimo</span>
+      </div>
+      <div id="others" class="others"></div>
+      <button id="adopt" class="mini" title="Adotta un altro furetto" aria-label="Adotta un altro furetto">
+        <svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg>
+      </button>
+      <button id="free" class="mini text" title="Libera il furetto selezionato">Libera</button>
+      <div id="confirm" class="confirm" hidden>
+        <span id="confirmText">Liberare Brigante?</span>
+        <button id="freeYes" class="pill danger">Libera</button>
+        <button id="freeNo" class="pill">Tieni</button>
+      </div>
+    </div>
+    <div class="win">
+      <button id="btnMin" class="round" title="Riduci: i furetti escono sul desktop" aria-label="Riduci">
+        <svg viewBox="0 0 16 16"><path d="M3 8h10"/></svg>
+      </button>
+      <button id="btnClose" class="round" title="Chiudi la casa: i furetti restano sul desktop. Per uscire usa l'icona vicino all'orologio." aria-label="Chiudi la casa">
+        <svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <footer id="dock">
+    <div class="meters">
+      <div class="meter" id="m-pancia" style="--c: var(--butter)">
+        <svg viewBox="0 0 56 56"><circle class="track" cx="28" cy="28" r="22"/><circle class="val" cx="28" cy="28" r="22"/></svg>
+        <svg class="ico" viewBox="0 0 24 24"><path d="M4 11h16a8 8 0 0 1-16 0Z"/><path d="M9 8c0-2 2-2 2-4M14 8c0-2 2-2 2-4" fill="none"/></svg>
+        <span>Pancia</span>
+      </div>
+      <div class="meter" id="m-allegria" style="--c: var(--pink)">
+        <svg viewBox="0 0 56 56"><circle class="track" cx="28" cy="28" r="22"/><circle class="val" cx="28" cy="28" r="22"/></svg>
+        <svg class="ico" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg>
+        <span>Allegria</span>
+      </div>
+      <div class="meter" id="m-energia" style="--c: var(--mint)">
+        <svg viewBox="0 0 56 56"><circle class="track" cx="28" cy="28" r="22"/><circle class="val" cx="28" cy="28" r="22"/></svg>
+        <svg class="ico" viewBox="0 0 24 24"><path d="M13 3 6 13h5l-1 8 7-10h-5Z"/></svg>
+        <span>Energia</span>
+      </div>
+    </div>
+    <div class="actions">
+      <div class="split" style="--c: var(--butter)">
+        <button class="act" id="aFeed">
+          <svg viewBox="0 0 24 24"><path d="M3 12h18a9 7 0 0 1-18 0Z"/><circle cx="9" cy="9.5" r="1.8"/><circle cx="13" cy="8.5" r="1.8"/><circle cx="16" cy="10" r="1.6"/></svg>
+          Dai da mangiare
+        </button>
+        <button class="all" id="aFeedAll" title="Dai da mangiare a tutti">Tutti</button>
+      </div>
+      <div class="split" style="--c: var(--pink)">
+        <button class="act" id="aPlay">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M5 9c4 2 10 2 14 0M5 15c4-2 10-2 14 0" fill="none" stroke="var(--ink)" stroke-width="1.6"/></svg>
+          Gioca
+        </button>
+        <button class="all" id="aPlayAll" title="Fate giocare tutti">Tutti</button>
+      </div>
+      <div class="split" style="--c: var(--mint)">
+        <button class="act" id="aNap">
+          <svg viewBox="0 0 24 24"><path d="M15 3a8 8 0 1 0 6 13A7 7 0 0 1 15 3Z"/></svg>
+          A nanna
+        </button>
+        <button class="all" id="aNapAll" title="Tutti a nanna">Tutti</button>
+      </div>
+      <button class="act out" id="aOut">
+        <svg viewBox="0 0 24 24"><path d="M5 4h8v16H5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M11 12h9m-3-3 3 3-3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span id="outLabel">Fallo uscire</span>
+      </button>
+    </div>
+  </footer>
+</div>
+<script src="ferret.js"></script>
+<script src="pet.js"></script>
+<script src="home.js"></script>
+</body>
+</html>

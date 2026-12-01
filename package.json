@@ -1,0 +1,16 @@
+{
+  "name": "furetto",
+  "version": "0.1.0",
+  "description": "Brigante, un furetto che vive sul desktop",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^45.5.0"
+  },
+  "dependencies": {
+    "koffi": "^3.4.0"
+  }
+}
