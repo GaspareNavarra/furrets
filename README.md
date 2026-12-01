@@ -20,4 +20,9 @@ npm start
 
 Oppure doppio clic su `start.bat` dopo `npm install`.
 
+## Chiudere
+
+- **Solo la casa:** X della casa, poi "Chiudi la casa". I furetti restano sul desktop.
+- **Tutto:** X della casa, poi "Chiudi tutto"; oppure clic destro su un furetto o sull'icona vicino all'orologio, poi "Chiudi tutto". I furetti spariscono e il programma si chiude.
+
 Richiede Windows: il movimento del cursore e l'elenco delle finestre usano le API Win32 tramite [koffi](https://koffi.dev).

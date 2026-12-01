@@ -118,11 +118,20 @@ function overlayDisplay(sender) {
   return null;
 }
 
+// L'overlay lascia libero un bordo di pochi punti: se coprisse lo schermo al pixel Windows
+// lo tratterebbe come un'app a schermo intero e la barra delle applicazioni a scomparsa
+// non si aprirebbe più portando il mouse sul bordo.
+const INSET = 2;
+const overlayRect = d => ({
+  x: d.bounds.x + INSET, y: d.bounds.y + INSET,
+  width: d.bounds.width - INSET * 2, height: d.bounds.height - INSET * 2,
+});
+
 function createOverlays() {
   for (const w of overlays.values()) if (!w.isDestroyed()) w.destroy();
   overlays.clear();
   for (const d of screen.getAllDisplays()) {
-    const b = d.bounds;
+    const b = overlayRect(d);
     const w = new BrowserWindow({
       x: b.x, y: b.y, width: b.width, height: b.height,
       transparent: true, frame: false, resizable: false, movable: false,
@@ -270,7 +279,10 @@ function trayIcon() {
 // --- IPC ---
 ipcMain.handle('init', e => {
   const d = overlayDisplay(e.sender) || screen.getPrimaryDisplay();
-  return { pets, where, bounds: d.bounds, work: d.workArea, neighbors: neighbors(d), max: MAX_PETS, debug: !!DEBUG };
+  // i passaggi sono calcolati sul monitor: li riporto alle coordinate dell'overlay rientrato
+  const nb = neighbors(d);
+  for (const k of ['left', 'right']) if (nb[k]) nb[k] = { y1: nb[k].y1 - INSET, y2: nb[k].y2 - INSET };
+  return { pets, where, bounds: overlayRect(d), work: d.workArea, neighbors: nb, max: MAX_PETS, debug: !!DEBUG };
 });
 // diagnostica: FURETTI_DEBUG=percorso del file di log
 const DEBUG = process.env.FURETTI_DEBUG;
@@ -337,13 +349,19 @@ ipcMain.on('pet-menu', (e, id) => {
     ] : []),
     { type: 'separator' },
     { label: 'Apri la casa', click: openHome },
+    { label: 'Chiudi tutto (i furetti spariscono)', click: quitAll },
   ]).popup({ window: w });
 });
 function commandAll(cmd) {
   if (where === 'home') { broadcast('command-all', cmd); return; }
   pets.forEach((p, i) => setTimeout(() => command(p.id, cmd), i * 250));
 }
-ipcMain.on('home', (e, cmd) => { if (cmd === 'minimize') home.minimize(); else home.close(); });
+function quitAll() { quitting = true; app.quit(); }
+ipcMain.on('home', (e, cmd) => {
+  if (cmd === 'minimize') home.minimize();
+  else if (cmd === 'quit') quitAll();   // chiude tutto: i furetti spariscono
+  else home.close();                    // chiude solo la casa: i furetti restano fuori
+});
 ipcMain.on('steal', (e, { id, on }) => setSteal(id, !!on));
 ipcMain.on('cursor-to', (e, p) => {
   if (stealOwner === null || p.id !== stealOwner || !win32) return;
@@ -389,7 +407,7 @@ if (!app.requestSingleInstanceLock()) {
       { label: 'Fate giocare tutti', click: () => commandAll('play') },
       { label: 'Tutti a nanna', click: () => commandAll('nap') },
       { type: 'separator' },
-      { label: 'Esci', click: () => { quitting = true; app.quit(); } },
+      { label: 'Chiudi tutto (i furetti spariscono)', click: quitAll },
     ]));
     tray.on('click', openHome);
 

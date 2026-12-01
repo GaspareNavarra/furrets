@@ -127,7 +127,18 @@ $('aPlayAll').onclick = () => everyone('play');
 $('aNapAll').onclick = () => everyone('nap');
 $('aOut').onclick = () => api.send('home', 'minimize');
 $('btnMin').onclick = () => api.send('home', 'minimize');
-$('btnClose').onclick = () => api.send('home', 'close');
+// la X chiede cosa chiudere: solo la casa (i furetti restano fuori) o tutto
+const closeMenu = $('closeMenu');
+const setCloseMenu = open => {
+  closeMenu.hidden = !open;
+  $('btnClose').setAttribute('aria-expanded', String(open));
+  if (open) $('closeHome').focus();
+};
+$('btnClose').onclick = e => { e.stopPropagation(); setCloseMenu(closeMenu.hidden); };
+$('closeHome').onclick = () => { setCloseMenu(false); api.send('home', 'close'); };
+$('closeAll').onclick = () => api.send('home', 'quit');
+addEventListener('click', e => { if (!closeMenu.hidden && !closeMenu.contains(e.target)) setCloseMenu(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && !closeMenu.hidden) setCloseMenu(false); });
 $('adopt').onclick = () => api.send('adopt');
 
 $('free').onclick = () => {

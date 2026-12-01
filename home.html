@@ -117,9 +117,19 @@
       <button id="btnMin" class="round" title="Riduci: i furetti escono sul desktop" aria-label="Riduci">
         <svg viewBox="0 0 16 16"><path d="M3 8h10"/></svg>
       </button>
-      <button id="btnClose" class="round" title="Chiudi la casa: i furetti restano sul desktop. Per uscire usa l'icona vicino all'orologio." aria-label="Chiudi la casa">
+      <button id="btnClose" class="round" title="Chiudi" aria-label="Chiudi" aria-haspopup="true" aria-expanded="false">
         <svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg>
       </button>
+      <div id="closeMenu" class="close-menu" hidden>
+        <button id="closeHome" class="choice">
+          <strong>Chiudi la casa</strong>
+          <span>I furetti restano sul desktop</span>
+        </button>
+        <button id="closeAll" class="choice danger">
+          <strong>Chiudi tutto</strong>
+          <span>I furetti spariscono e il programma si chiude</span>
+        </button>
+      </div>
     </div>
   </header>
 

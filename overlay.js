@@ -9,7 +9,13 @@ let pets = [];
 let surfs = [];
 
 const D = { x: 0, y: 1 }, U = { x: 0, y: -1 }, RT = { x: 1, y: 0 }, LF = { x: -1, y: 0 };
-const room = () => ({ l: work.x - B.x, t: work.y - B.y, r: work.x + work.width - B.x, b: work.y + work.height - B.y });
+// area percorribile: l'area di lavoro del monitor, limitata all'overlay (che lascia un bordo libero)
+const room = () => ({
+  l: Math.max(work.x, B.x) - B.x,
+  t: Math.max(work.y, B.y) - B.y,
+  r: Math.min(work.x + work.width, B.x + B.width) - B.x,
+  b: Math.min(work.y + work.height, B.y + B.height) - B.y,
+});
 
 const world = {
   floorY: () => room().b,
